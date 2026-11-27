@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小白球互動遊戲</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #efdfc6;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  #game {
+    position: relative;
+    height:600px;
+    max-width: 800px;
+    margin: 20px auto 0;
+    overflow: hidden;
+  }
+
+  /* 小白球 */
+  #ball {
+    position: absolute;
+    left: 40px;
+    top: 345px;
+    width: 150px;
+    height: 145px;
+    background: rgb(255, 255, 255);
+    border: 3px solid #222;
+    border-radius: 48% 52% 46% 54%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    user-select: none;
+    transition: left .15s, top .15s;
+  }
+
+  .face {
+    transform: rotate(-15deg);
+  }
+
+  /* 控制按鈕 */
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  button {
+    border: 1px solid #777;
+    border-radius: 10px;
+    background: #eee;
+    padding: 8px 13px;
+    font-size: 21px;
+    cursor: pointer;
+    box-shadow: 1px 2px 0 #999;
+    touch-action: manipulation;
+  }
+
+  button:hover {
+    background: #ddd;
+  }
+
+  button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  .arrows {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(3, 38px);
+    align-items: center;
+    justify-items: center;
+  }
+
+  .arrows button {
+    padding: 4px 8px;
+  }
+
+  #up { grid-column: 2; grid-row: 1; }
+  #left { grid-column: 1; grid-row: 2; }
+  #down { grid-column: 2; grid-row: 3; }
+  #right { grid-column: 3; grid-row: 2; }
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+  <div id="ball">
+    <span class="face" id="face">^_^</span>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="faceBtn">換表情(E)</button>
+  <button id="rotateBtn">旋轉(R)</button>
+  <button id="jumpBtn">跳躍(Space)</button>
+
+  <div class="arrows">
+    <button id="up">↑</button>
+    <button id="left">←</button>
+    <button id="down">↓</button>
+    <button id="right">→</button>
+  </div>
+</div>
+
+<script>
+  // 1. 選擇 HTML 元素
+  const ball = document.querySelector("#ball");
+  const face = document.querySelector("#face");
+  ball.setAttribute("style", "background:white;")
+  // 2. 設定小白球的狀態
+  let x = 40;
+  let y = 345;
+  let angle = 0;
+  let faceIndex = 0;
+  const faces = ["^_^", "0.0", "•ᴗ•", "⊙_⊙"];
+
+  function updateBall() {
+    ball.style.left = x + "px";
+    ball.style.top = y + "px";
+    ball.style.transform = "rotate(" + angle + "deg)";
+  }
+
+  ball.addEventListener("click", function(){
+    ball.style.background = "red";
+  })
+
+  ball.addEventListener("dblclick", function(){
+    ball.style.background = "green";
+  })
+
+  document.addEventListener("keydown", function(event) {
+    if(event.key === "e"){
+      event.preventDefault();
+      faceIndex = (faceIndex + 1) % faces.length;
+      face.textContent = faces[faceIndex];
+    }
+  })
+
+  // 初始化
+  updateBall();
+</script>
+
+</body>
+</html>
